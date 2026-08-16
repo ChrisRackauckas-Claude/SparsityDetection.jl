@@ -4,7 +4,7 @@
 The sparsity pattern.
 
 - `I`: Input index
-- `J`: Ouput index
+- `J`: Output index
 
 `(i, j)` means the `j`th element of the output depends on
 the `i`th element of the input. Therefore `length(I) == length(J)`
@@ -31,7 +31,7 @@ struct ProvinanceSet
     ProvinanceSet(s) = new(Set(s))
 end
 
-# note: this is not strictly set union, just some efficient way of concating
+# note: this is not strictly set union, just some efficient way of concatenating
 Base.union(p::ProvinanceSet, ::Cassette.NoMetaData) = p
 Base.union(::Cassette.NoMetaData, p::ProvinanceSet) = p
 
